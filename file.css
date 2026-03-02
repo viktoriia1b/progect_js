@@ -1,0 +1,194 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    color: #333;
+}
+
+/* Навігація */
+.navbar {
+    background: #667eea;
+    padding: 20px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+}
+
+.navbar h1 {
+    margin: 0;
+}
+
+/* підказка автора при наведенні */
+.nav-title {
+    position: relative;
+    display: inline-block;
+    cursor: default;
+}
+
+.author-tooltip {
+    visibility: hidden;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    color: #333;
+    padding: 6px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    white-space: nowrap;
+    font-size: 0.85rem;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 10;
+}
+
+.author-tooltip .author-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-title:hover .author-tooltip {
+    visibility: visible;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    color: white;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 5px;
+}
+
+.menu a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Контейнер */
+.container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+/* Завдання */
+.task {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.task h2 {
+    color: #667eea;
+    margin-bottom: 10px;
+}
+
+.task p {
+    margin-bottom: 15px;
+    color: #666;
+}
+
+/* Поля введення */
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
+
+/* Кнопка */
+button {
+    background: #667eea;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+button:hover {
+    background: #5568d3;
+}
+
+/* Кнопка копіювання */
+.copy-btn {
+    background: #4caf50;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.copy-btn:hover {
+    background: #45a049;
+}
+
+/* Результат */
+#result1, #result2, #result3 {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    border-left: 4px solid #0d2ec4;
+    margin-top: 15px;
+    display: none;
+}
+
+#result1.show, #result2.show, #result3.show {
+    display: block;
+}
+
+/* Сховані елементи */
+.hidden {
+    display: none !important;
+}
+
+.inputs {
+    margin: 15px 0;
+}
+
+/* Адаптивність */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .menu {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .container {
+        margin: 10px;
+        padding: 10px;
+    }
+}
